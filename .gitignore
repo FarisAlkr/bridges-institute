@@ -43,3 +43,8 @@ dist-ssr
 # business documents, not project source.
 /*.docx
 /*.pdf
+
+# Original photos as supplied (full-size HEIC/JPEG). They carry EXIF metadata — including
+# the GPS coordinates of the schools — so they must never reach this public repository.
+# The site uses the stripped, resized copies in src/assets/gallery/ instead.
+/photo-originals/
