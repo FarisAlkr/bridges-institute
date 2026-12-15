@@ -329,6 +329,34 @@
   animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Full-screen photo viewer (PhotoGallery) — a native modal <dialog>.
+   The UA stylesheet centres a modal in a bordered box with max-width/max-height; a
+   photo viewer wants the whole screen, so those are reset. `display` is deliberately
+   NOT set here: doing so would override the closed state and show the dialog. */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+}
+/* Both rules are needed so scrolling over the viewer never scrolls the page behind it:
+   the dialog stops scroll chaining, and the backdrop is made a scroll container (it is
+   not one by default) so that overscroll-behavior applies to it at all. Deliberately no
+   overflow:hidden on html/body — that shifts the layout and loses the scroll position. */
+.lightbox:modal {
+  overscroll-behavior: contain;
+}
+.lightbox::backdrop {
+  background: oklch(0.15 0.03 256 / 0.96);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* RTL: mirror the underline wipe and directional icons (never the logo or photos). */
 [dir="rtl"] .link-underline::after {
   transform-origin: left;

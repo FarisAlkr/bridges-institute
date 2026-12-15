@@ -2,35 +2,22 @@ import { LocaleLink } from "@/components/site/LocaleLink";
 import { ArrowUpRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import heroImg from "@/assets/hero-classroom.jpg";
-// Real Bridges classroom photos (sourced from the client's site bridges-eng.com,
-// downsized). Order below is chosen to fit each gallery slot's aspect ratio.
-import photoYoungGame from "@/assets/classroom-young-game.jpg";
-import photoSpeaking from "@/assets/classroom-speaking-lesson.jpg";
-import photoSmallGroup from "@/assets/classroom-small-group.jpg";
-import photoPictureCards from "@/assets/classroom-picture-cards.jpg";
-import photoOneToOne from "@/assets/classroom-one-to-one.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { StatCounter } from "@/components/site/StatCounter";
 import { ApplyForm } from "@/components/site/ApplyForm";
 import { Requirements } from "@/components/site/Requirements";
+import { PhotoGallery } from "@/components/site/PhotoGallery";
+import { CLASSROOM_PHOTOS } from "@/lib/classroom-photos";
 
 const whyKeys = ["meaning", "active", "support", "personality"] as const;
-const photoSrc = [photoYoungGame, photoSpeaking, photoSmallGroup, photoPictureCards, photoOneToOne];
-const photoSpan = [
-  "col-span-6 md:col-span-4 row-span-2 aspect-[3/4]",
-  "col-span-6 md:col-span-5 aspect-[4/3]",
-  "col-span-12 md:col-span-3 aspect-square md:aspect-[3/4]",
-  "col-span-7 md:col-span-5 aspect-[4/3]",
-  "col-span-5 md:col-span-3 aspect-square",
-];
 
 export function Home() {
   const { t } = useTranslation(["home", "common"]);
   const jobFlow = t("job.flow", { returnObjects: true }) as string[];
   const fitRows = t("fit.rows", { returnObjects: true }) as { good: string; bad: string }[];
   const applySteps = t("common:applyHow.steps", { returnObjects: true }) as string[];
-  const photoAlts = t("photos.alt", { returnObjects: true }) as string[];
+  const photos = CLASSROOM_PHOTOS.map((p) => ({ ...p, alt: t(`photos.alt.${p.id}`) }));
 
   return (
     <>
@@ -229,25 +216,16 @@ export function Home() {
         </div>
       </section>
 
-      {/* §7 — REAL CLASSROOM PHOTOS. Deliberately uncaptioned: the client asked for the
-          photos to run without captions until final ones are approved. Alt text stays —
-          it describes the scene for screen readers and is not visible caption copy. */}
+      {/* §7 — REAL CLASSROOM PHOTOS. A masonry gallery that reads top to bottom as you
+          scroll; any photo opens a full-screen viewer (swipe, arrow keys, prev/next).
+          Deliberately uncaptioned: the client asked for the photos to run without captions
+          until final ones are approved. Alt text stays — it describes the scene for screen
+          readers and is not visible caption copy. */}
       <section className="py-16 md:py-24">
         <div className="container-editorial">
           <SectionHeader eyebrow={t("photos.eyebrow")} title={t("photos.title")} />
-          <div className="mt-10 grid grid-cols-12 gap-3 md:mt-14 md:gap-6">
-            {photoSrc.map((src, i) => (
-              <Reveal key={i} delay={i * 60} className={photoSpan[i]}>
-                <div className="h-full w-full overflow-hidden rounded-xl">
-                  <img
-                    src={src}
-                    alt={photoAlts[i]}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </Reveal>
-            ))}
+          <div className="mt-10 md:mt-14">
+            <PhotoGallery photos={photos} />
           </div>
         </div>
       </section>

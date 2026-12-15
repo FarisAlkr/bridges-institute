@@ -38,6 +38,13 @@
     "facebook": "فيسبوك",
     "instagram": "إنستغرام"
   },
+  "gallery": {
+    "dialogLabel": "صور من الصفوف",
+    "close": "إغلاق",
+    "previous": "الصورة السابقة",
+    "next": "الصورة التالية",
+    "counter": "{{current}} / {{total}}"
+  },
   "form": {
     "optional": "(اختياري)",
     "requiredError": "{{field}} — حقل مطلوب.",

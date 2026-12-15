@@ -93,13 +93,22 @@
   "photos": {
     "eyebrow": "Inside the classroom",
     "title": "Real lessons, in real Negev schools.",
-    "alt": [
-      "A teacher leading young students in an active floor game with balloons and letter cards",
-      "A teacher leading an English lesson at the whiteboard as students follow along",
-      "A Bridges teacher and students smiling together during a small-group lesson",
-      "A teacher and students around a table playing a picture-card vocabulary game",
-      "A teacher helping a student one-on-one at a laptop in the school library"
-    ]
+    "alt": {
+      "speakingLesson": "A teacher leading an English lesson at the whiteboard as students follow along",
+      "coloursLesson": "A teacher leading young students in a colours lesson, with colour-word posters on the wall",
+      "groupPictureCards": "A teacher guiding a group of students through a picture-card activity at their table",
+      "slideLesson": "A teacher presenting a colourful slide to students seated at round tables",
+      "describingPeople": "Two students presenting at the whiteboard beside their teacher, in a lesson on describing people",
+      "classDiscussion": "A teacher standing in the middle of the classroom, talking with students at their desks",
+      "pictureCards": "A teacher and students around a table playing a picture-card vocabulary game",
+      "smallGroup": "A Bridges teacher and students smiling together during a small-group lesson",
+      "feelingsLesson": "A teacher at the whiteboard teaching young students words for feelings",
+      "whiteboardLesson": "A teacher explaining a projected lesson at the whiteboard to a class of students",
+      "worksheetHelp": "A teacher leaning in to help two teenage students with an illustrated worksheet",
+      "youngClass": "A teacher at the front of a classroom of young students, the walls covered in English posters",
+      "frontOfClass": "A teacher addressing a class of teenage students from the front of the room",
+      "oneToOne": "A teacher helping a student one-on-one at a laptop in the school library"
+    }
   },
   "apply": {
     "closing": "Ready to teach with Bridges? Help students in the Negev find their voice in English."

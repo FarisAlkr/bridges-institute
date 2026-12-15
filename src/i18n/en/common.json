@@ -37,6 +37,13 @@
     "facebook": "Facebook",
     "instagram": "Instagram"
   },
+  "gallery": {
+    "dialogLabel": "Classroom photos",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "counter": "{{current}} / {{total}}"
+  },
   "form": {
     "optional": "(optional)",
     "requiredError": "{{field}} is required.",

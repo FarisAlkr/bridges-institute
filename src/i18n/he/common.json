@@ -38,6 +38,13 @@
     "facebook": "פייסבוק",
     "instagram": "אינסטגרם"
   },
+  "gallery": {
+    "dialogLabel": "תמונות מהכיתות",
+    "close": "סגירה",
+    "previous": "התמונה הקודמת",
+    "next": "התמונה הבאה",
+    "counter": "{{current}} / {{total}}"
+  },
   "form": {
     "optional": "(רשות)",
     "requiredError": "{{field}} — שדה חובה.",

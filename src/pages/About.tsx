@@ -4,7 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 // gallery-* images here were AI-generated stand-ins and were replaced on the client's
 // instruction — do not reintroduce them.
 import aboutHero from "@/assets/classroom-speaking-lesson.jpg";
-import g1 from "@/assets/classroom-young-game.jpg";
+import g1 from "@/assets/gallery/colours-lesson-sm.webp";
 import g2 from "@/assets/classroom-picture-cards.jpg";
 import g3 from "@/assets/classroom-small-group.jpg";
 import { Reveal } from "@/components/site/Reveal";
