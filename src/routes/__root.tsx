@@ -7,6 +7,7 @@ import {
   useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
@@ -25,7 +26,7 @@ import { localeFromPath, withLocale } from "../i18n/routing";
 // context, so it stays localized either way (useTranslation would fall back to an
 // uninitialized instance and render raw keys). Same reasoning in NotFound.
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   const locale = useRouterState({ select: (s) => localeFromPath(s.location.pathname) });
